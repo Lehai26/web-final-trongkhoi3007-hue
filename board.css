@@ -1,51 +1,292 @@
-/* board.css : 보드(index.html) 전용 모양입니다.
-   지금은 수수한 기본 모양입니다. #1의 카드와 격자 디자인으로 바꿔 쓰세요(.card, .badge, .poster-fallback 등). */
+/* board.css : 보드(index.html) 전용 모양입니다. */
 
-/* 카드 격자: 칸 너비 150px 이상, 화면이 넓어지면 열 수가 늘어남(360px에서 가로 스크롤 없음) */
-.board {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
-  gap: 12px;
+:root {
+  --bg: #0b1020;
+  --surface: #141c2e;
+  --text: #eef2ff;
+  --muted: #a6b0c5;
+  --line: #28334a;
+  --accent: #a5b4fc;
+  --badge: #101729;
+  --error: #fda4af;
+  --banner: #302b1d;
+  color-scheme: dark;
 }
 
-/* 카드 한 장(카드 전체가 상세로 가는 링크) */
-.card {
-  position: relative;
-  display: block;
-  overflow: hidden;
+main {
+  padding-top: 34px;
+}
+
+.page-intro {
+  padding: 18px 0 8px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.page-intro h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: -0.045em;
+}
+
+.page-description {
+  max-width: 600px;
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  margin: 28px 0 22px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.search-field {
+  display: flex;
+  min-width: 0;
+  gap: 8px;
+}
+
+.search-field input,
+.toolbar select {
+  min-height: 44px;
   border: 1px solid var(--line);
   border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.search-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 0 14px;
+}
+
+.search-field input::placeholder {
+  color: var(--muted);
+}
+
+.search-submit {
+  flex: 0 0 auto;
+  min-width: 76px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #11182a;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-controls label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.toolbar select {
+  padding: 0 30px 0 10px;
+}
+
+.collection-summary {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.collection-summary p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.collection-summary strong {
+  color: var(--text);
+}
+
+.summary-divider {
+  margin: 0 8px;
+  color: var(--line);
+}
+
+.clear-liked {
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.clear-liked:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.clear-liked:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* 카드 격자: 화면 너비에 맞춰 열 수가 늘어남 */
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+  gap: 18px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
   background: var(--surface);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+  transform: translateY(-3px);
+}
+
+.card-link {
+  display: block;
   color: inherit;
   text-decoration: none;
 }
 
-.card:hover,
-.card:focus-visible {
-  border-color: var(--accent);
+.card-link:focus-visible,
+.like-button:focus-visible,
+.search-submit:focus-visible,
+.clear-liked:focus-visible,
+.toolbar select:focus-visible,
+.search-field input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.poster-wrap {
+  position: relative;
 }
 
 .card h2 {
-  margin: 8px 10px 2px;
+  display: -webkit-box;
+  min-height: 2.7em;
+  margin: 0;
+  overflow: hidden;
   font-size: 1rem;
   line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.card-info {
+  padding: 12px 12px 14px;
 }
 
 .card .year {
-  margin: 0 10px 10px;
+  margin: 7px 0 0;
   color: var(--muted);
   font-size: 0.875rem;
 }
 
-/* 평점 배지(포스터 오른쪽 위) */
 .badge {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  padding: 2px 8px;
+  top: 10px;
+  right: 10px;
+  padding: 4px 9px;
   border-radius: 999px;
   background: var(--badge);
   color: #ffffff;
   font-size: 0.85rem;
   font-weight: 700;
+}
+
+.like-button {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(11, 16, 32, 0.82);
+  color: #ffffff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.like-button.is-liked {
+  color: #ff8296;
+}
+
+@media (max-width: 700px) {
+  main {
+    padding-top: 22px;
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .toolbar-controls {
+    flex-wrap: wrap;
+  }
+
+  .collection-summary {
+    grid-column: auto;
+  }
+
+  .board {
+    grid-template-columns: repeat(auto-fill, minmax(min(145px, 100%), 1fr));
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
 }
