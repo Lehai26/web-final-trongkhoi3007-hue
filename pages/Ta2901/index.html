@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>영화 보드</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <!-- Shared header: common.js fills in the site name and menu (name from config.js) -->
+  <header id="site-header"></header>
+
+  <main>
+    <h1>지금 상영 중</h1>
+
+    <!-- Toolbar from assignment #3 index.html (professor's reference board) -->
+    <div class="toolbar">
+      <!-- Required 2: pressing Enter makes board.js request search/movie with the keyword -->
+      <input id="q" type="search" placeholder="영화 제목 검색 후 Enter" aria-label="영화 제목 검색">
+      <!-- The #3 view radio buttons were removed: all TMDB movies are the same type -->
+      <label for="sort">정렬</label>
+      <!-- Newest sorts by date (release date) instead of year: now-playing movies are almost all from the same year -->
+      <select id="sort">
+        <option value="rating">평점순</option>
+        <option value="date">최신 개봉순</option>
+        <option value="title">제목 가나다순</option>
+      </select>
+      <p><span id="count"></span>, 찜 <span id="likeCount">0</span>편</p>
+      <button type="button" id="clearLiked">찜 모두 지우기</button>
+    </div>
+
+    <!-- Status messages (loading, empty, error) are inserted by setState right above the board -->
+    <section id="board" class="board"></section>
+  </main>
+
+  <!-- Shared footer: common.js adds the TMDB notice. Add a source line here if other data is used -->
+  <footer id="site-footer"></footer>
+
+  <!-- Order: config ⇒ keys (sample mode if empty) ⇒ sample ⇒ shared tools ⇒ this page -->
+  <script src="config.js"></script>
+  <script src="keys.js"></script>
+  <script src="sample.js"></script>
+  <script src="common.js"></script>
+  <script src="board.js"></script>
+</body>
+</html>
