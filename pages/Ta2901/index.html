@@ -1,47 +1,99 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>영화 보드</title>
-  <link rel="stylesheet" href="common.css">
-  <link rel="stylesheet" href="board.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Movie Finder</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../../common.css">
+
+    <!-- Page CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <!-- Shared header: common.js fills in the site name and menu (name from config.js) -->
+
+  <!-- Shared Header -->
   <header id="site-header"></header>
 
-  <main>
-    <h1>지금 상영 중</h1>
+  <main class="container">
 
-    <!-- Toolbar from assignment #3 index.html (professor's reference board) -->
-    <div class="toolbar">
-      <!-- Required 2: pressing Enter makes board.js request search/movie with the keyword -->
-      <input id="q" type="search" placeholder="영화 제목 검색 후 Enter" aria-label="영화 제목 검색">
-      <!-- The #3 view radio buttons were removed: all TMDB movies are the same type -->
-      <label for="sort">정렬</label>
-      <!-- Newest sorts by date (release date) instead of year: now-playing movies are almost all from the same year -->
-      <select id="sort">
-        <option value="rating">평점순</option>
-        <option value="date">최신 개봉순</option>
-        <option value="title">제목 가나다순</option>
-      </select>
-      <p><span id="count"></span>, 찜 <span id="likeCount">0</span>편</p>
-      <button type="button" id="clearLiked">찜 모두 지우기</button>
-    </div>
+      <h1>What's Your Mood Today?</h1>
+      <p>Choose your mood. We'll find the perfect movie for you.</p>
 
-    <!-- Status messages (loading, empty, error) are inserted by setState right above the board -->
-    <section id="board" class="board"></section>
-  </main>
+        <form id="mood-search" class="mood-search" role="search">
+            <div class="mood-search-row">
+                <input id="mood-q" type="search" aria-label="Search movies by mood (any language)" placeholder="e.g. 무서운 영화, phim tình yêu buồn, space adventure" autocomplete="off">
+                <button type="submit">Search</button>
+            </div>
+        </form>
 
-  <!-- Shared footer: common.js adds the TMDB notice. Add a source line here if other data is used -->
-  <footer id="site-footer"></footer>
+        <div class="mood-list">
 
-  <!-- Order: config ⇒ keys (sample mode if empty) ⇒ sample ⇒ shared tools ⇒ this page -->
-  <script src="config.js"></script>
-  <script src="keys.js"></script>
-  <script src="sample.js"></script>
-  <script src="common.js"></script>
-  <script src="board.js"></script>
+            <button type="button" class="mood" data-mood="happy" aria-pressed="false">
+                <span class="emoji">😊</span>
+                <strong class="mood-name">Happy</strong>
+                <span class="mood-desc">Comedy · Feel-good</span>
+            </button>
+
+            <button type="button" class="mood" data-mood="sad" aria-pressed="false">
+                <span class="emoji">🥲</span>
+                <strong class="mood-name">Emotional</strong>
+                <span class="mood-desc">Drama · Romance</span>
+            </button>
+
+            <button type="button" class="mood" data-mood="thrilled" aria-pressed="false">
+                <span class="emoji">😈</span>
+                <strong class="mood-name">Thrilled</strong>
+                <span class="mood-desc">Thriller · Mystery</span>
+            </button>
+
+            <button type="button" class="mood" data-mood="relaxed" aria-pressed="false">
+                <span class="emoji">😌</span>
+                <strong class="mood-name">Relaxed</strong>
+                <span class="mood-desc">Healing · Slice of Life</span>
+            </button>
+
+            <button type="button" class="mood" data-mood="adventure" aria-pressed="false">
+                <span class="emoji">🚀</span>
+                <strong class="mood-name">Adventurous</strong>
+                <span class="mood-desc">Adventure · Fantasy</span>
+            </button>
+
+            <button type="button" class="mood" data-mood="romantic" aria-pressed="false">
+                <span class="emoji">💕</span>
+                <strong class="mood-name">Romantic</strong>
+                <span class="mood-desc">Romance · Comedy</span>
+            </button>
+
+        </div>
+
+        <section id="results">
+            <h2 id="result-title" hidden>Movies for your mood</h2>
+            <div class="movie-list" id="movie-list"></div>
+        </section>
+
+        <!-- 출처: MDN <dialog> https://developer.mozilla.org/docs/Web/HTML/Element/dialog (showModal, close, Esc로 닫힘) -->
+        <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
+            <button type="button" id="detail-close" class="detail-close" aria-label="Close">✕</button>
+            <div id="detail-body" class="detail-body"></div>
+        </dialog>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer id="site-footer">
+        <p>자료 출처: TMDB(The Movie Database), OMDb API(omdbapi.com, CC BY-NC 4.0), 번역: MyMemory Translation API(mymemory.translated.net) — 평점: IMDb, Rotten Tomatoes, Metacritic</p>
+    </footer>
+
+    <!-- Shared JavaScript -->
+    <script src="../../config.js"></script>
+    <script src="keys.js"></script>
+    <script src="../../common.js"></script>
+
+    <!-- Page JavaScript -->
+    <script src="app.js"></script>
+
 </body>
 </html>
