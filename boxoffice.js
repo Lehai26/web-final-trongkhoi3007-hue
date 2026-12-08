@@ -39,7 +39,35 @@ function renderBoxOffice(movies) {
   if (movies.length === 0) {
     setState(list, "empty", "어제 박스오피스 자료가 없습니다.");
   }
-  // TODO 필수 6: TMDB 영화 포스터 매칭을 만들어 여기서 부르기(파일 끝의 4단계 주석)
+  matchPosters(movies);
+}
+
+// matchPosters : 순위 목록의 각 영화에 TMDB 포스터를 매칭합니다.
+async function matchPosters(movies) {
+  const items = document.querySelectorAll("#boxoffice .bo-item");
+
+  for (let i = 0; i < movies.length; i++) {
+    const movie = movies[i];
+    try {
+      const data = await fetchJSON(tmdbUrl("search/movie", { query: movie.movieNm }));
+      const year = movie.openDt.slice(0, 4);
+      let result = null;
+
+      for (const found of data.results || []) {
+        if (found.release_date && found.release_date.slice(0, 4) === year && found.poster_path) {
+          result = found;
+          break;
+        }
+      }
+
+      if (result) {
+        const poster = items[i].querySelector(".bo-poster");
+        poster.innerHTML = `<img class="poster" src="${posterUrl(result.poster_path, "w342")}" alt="${escapeHTML(movie.movieNm)} 포스터">`;
+      }
+    } catch (err) {
+      // 한 편의 검색이 실패해도 나머지 영화와 대체 표지는 계속 처리합니다.
+    }
+  }
 }
 
 // formatNumber : 숫자(글자도 됨) ⇒ 천 단위 쉼표 글자(#2, #3과 같음)
